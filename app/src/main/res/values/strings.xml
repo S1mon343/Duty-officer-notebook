@@ -1,0 +1,70 @@
+<resources>
+    <string name="app_name">Duty Officer</string>
+    <string name="handbook_title">Duty Officer Handbook</string>
+    <string name="handbook_subtitle">Standard Operating Procedures</string>
+    <string name="badge_do">DO</string>
+    <string name="badge_operational">OPERATIONAL</string>
+
+    <!-- Navigation -->
+    <string name="nav_handbook">Handbook</string>
+    <string name="nav_templates">Templates</string>
+    <string name="nav_quick_ref">Quick Ref</string>
+    <string name="nav_chapters_header">Chapters &amp; Sections</string>
+    <string name="action_open_drawer">Open table of contents</string>
+    <string name="action_search">Search handbook</string>
+    <string name="action_switch_theme">Switch reading theme</string>
+    <string name="action_share_handbook">Share handbook summary</string>
+    <string name="action_close">Close</string>
+
+    <!-- Themes -->
+    <string name="theme_light">Light</string>
+    <string name="theme_sepia">Sepia</string>
+    <string name="theme_dark">Dark Ops</string>
+
+    <!-- Pagination -->
+    <string name="btn_prev_section">Previous</string>
+    <string name="btn_next_section">Next Section</string>
+    <string name="section_counter_fmt">Section %1$d of %2$d</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Search procedures, times, channels…</string>
+    <string name="search_empty_prompt">Type any procedure, time limit, or channel name (e.g., 6 minutes, TFB, Air Base, Grasshopper).</string>
+    <string name="search_no_results_fmt">No entries found matching \"%1$s\".</string>
+    <string name="search_jump">Jump</string>
+
+    <!-- Templates -->
+    <string name="btn_copy_template">Copy</string>
+    <string name="btn_fill_template">Fill &amp; Send</string>
+    <string name="btn_share_template">Share</string>
+    <string name="toast_template_copied">Template copied to clipboard</string>
+    <string name="templates_screen_title">Message Templates</string>
+    <string name="templates_screen_subtitle">Ready-to-post brigade chat templates with quick fill &amp; one-tap copy</string>
+    <string name="fill_sheet_title">Fill Template Details</string>
+    <string name="fill_sheet_preview">Live Message Preview</string>
+    <string name="btn_copy_filled">Copy Message</string>
+    <string name="btn_share_filled">Share to Chat</string>
+    <string name="btn_clear_fields">Clear</string>
+
+    <!-- Checklist -->
+    <string name="checklist_progress_fmt">%1$d of %2$d steps completed</string>
+    <string name="btn_reset_checklist">Reset</string>
+    <string name="checklist_tap_hint">Tap steps to mark completed during active duty</string>
+
+    <!-- 6-Minute Page Ack Timer -->
+    <string name="timer_title">Adelaide Fire Ack Timer</string>
+    <string name="timer_subtitle">Acknowledge page quoting active incident number within 6 minutes</string>
+    <string name="timer_start">Start 6:00</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_resume">Resume</string>
+    <string name="timer_reset">Reset</string>
+    <string name="timer_expired">6-MINUTE BENCHMARK EXCEEDED</string>
+    <string name="timer_ack_done">Acknowledged</string>
+
+    <!-- Quick Reference -->
+    <string name="quick_ref_title">Quick Reference</string>
+    <string name="quick_ref_subtitle">Critical benchmarks, channels &amp; incident tools for active shifts</string>
+    <string name="mandatory_benchmark_title">Mandatory Benchmark</string>
+    <string name="mandatory_benchmark_body">Incident page response: ≤ 6 minutes with Adelaide Fire.\nStrict rotation: Once every 7 weeks.</string>
+    <string name="key_channels_title">Key Operational Channels</string>
+    <string name="jump_to_section_title">Jump to SOP Section</string>
+</resources>

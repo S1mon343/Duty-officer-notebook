@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Duty Officer Handbook: Standard Operating Procedures &amp; Guidelines</title>
+
+  <!-- PWA Manifest & Mobile Web App Meta -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Brigade Duty Officer Standard Operating Procedures, dispatch protocols, and chat templates — available offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- iOS Safari Home Screen Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Duty Officer">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME DEFINITIONS (NO EXTERNAL LIBS REQUIRED)
+       ========================================================================== */
+    :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+      --bg-body: #f1f5f9;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-inset: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-subtle: #e2e8f0;
+
+      --accent-red: #dc2626;
+      --accent-red-subtle: #fee2e2;
+      --accent-red-text: #991b1b;
+
+      --accent-amber: #d97706;
+      --accent-amber-subtle: #fef3c7;
+      --accent-amber-text: #92400e;
+
+      --accent-blue: #2563eb;
+      --accent-blue-subtle: #dbeafe;
+      --accent-blue-text: #1e40af;
+
+      --accent-green: #16a34a;
+      --accent-green-subtle: #dcfce7;
+      --accent-green-text: #166534;
+
+      --header-bg: #0f172a;
+      --header-text: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.08), 0 2px 6px -1px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 25px -4px rgba(0,0,0,0.1);
+    }
+
+    body.theme-sepia {
+      --bg-body: #f4ece1;
+      --bg-sidebar: #faf5ed;
+      --bg-card: #fdfbf7;
+      --bg-subtle: #f5eedf;
+      --bg-inset: #ebdcc9;
+      --text-main: #2d261e;
+      --text-muted: #7c7267;
+      --border-color: #dfcfbc;
+      --border-subtle: #eadfce;
+      --accent-red: #c23829;
+      --accent-red-subtle: #f8dedb;
+      --accent-red-text: #7f1d1d;
+      --header-bg: #2d2218;
+    }
+
+    body.theme-dark {
+      --bg-body: #0b0f17;
+      --bg-sidebar: #111827;
+      --bg-card: #172033;
+      --bg-subtle: #0f172a;
+      --bg-inset: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --border-subtle: #1e293b;
+      --accent-red: #ef4444;
+      --accent-red-subtle: #451010;
+      --accent-red-text: #fca5a5;
+      --accent-amber: #f59e0b;
+      --accent-amber-subtle: #452408;
+      --accent-amber-text: #fcd34d;
+      --accent-blue: #3b82f6;
+      --accent-blue-subtle: #172554;
+      --accent-blue-text: #93c5fd;
+      --accent-green: #22c55e;
+      --accent-green-subtle: #052e16;
+      --accent-green-text: #86efac;
+      --header-bg: #030712;
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .top-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 60px;
+      padding: env(safe-area-inset-top) 1rem 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+
+    .badge-icon {
+      width: 34px;
+      height: 34px;
+      background: #dc2626;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      font-size: 0.64rem;
+      color: #f59e0b;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+
+    .btn-action {
+      padding: 0.45rem 0.68rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 38px;
+    }
+
+    .btn-action:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+
+    .btn-action.btn-install-highlight {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: rgba(255,255,255,0.12);
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #ef4444;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-green-subtle);
+      color: var(--accent-green-text);
+    }
+
+    .app-container {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sidebar {
+      width: 300px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-header h2 {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover { background: var(--bg-subtle); }
+
+    .nav-btn.active {
+      background: var(--accent-red-subtle);
+      color: var(--accent-red-text);
+      font-weight: 700;
+    }
+
+    .nav-btn-num {
+      width: 22px;
+      height: 22px;
+      background: var(--bg-inset);
+      color: var(--text-main);
+      border-radius: 5px;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 0.65rem;
+    }
+
+    .nav-btn.active .nav-btn-num { background: var(--accent-red); color: #ffffff; }
+
+    .sidebar-quick-reference {
+      padding: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quick-ref-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.76rem;
+    }
+
+    .quick-ref-card strong {
+      display: block;
+      color: var(--accent-red);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem 3rem 2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .book-sheet {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2.5rem 3rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .chapter-section { display: none; }
+    .chapter-section.active { display: block; animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      margin-bottom: 0.5rem;
+    }
+
+    h2.chapter-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    p.lead-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-card .label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 0.25rem 0;
+      color: var(--text-main);
+    }
+
+    .stat-card .desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
+    .callout {
+      border-radius: 10px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.25rem 0;
+      border-left: 5px solid;
+    }
+
+    .callout-alert { background: var(--accent-red-subtle); border-color: var(--accent-red); color: var(--accent-red-text); }
+    .callout-warning { background: var(--accent-amber-subtle); border-color: var(--accent-amber); color: var(--accent-amber-text); }
+    .callout-info { background: var(--accent-blue-subtle); border-color: var(--accent-blue); color: var(--accent-blue-text); }
+    .callout-success { background: var(--accent-green-subtle); border-color: var(--accent-green); color: var(--accent-green-text); }
+
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .callout-content { font-size: 0.88rem; line-height: 1.5; }
+
+    .workflow-steps { display: flex; flex-direction: column; gap: 0.85rem; margin: 1.5rem 0; }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      gap: 1rem;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--text-main);
+      color: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .step-badge.highlight { background: var(--accent-red); color: #ffffff; }
+    .step-text h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--text-main); }
+    .step-text p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+
+    .template-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      border: 1px solid #334155;
+      overflow: hidden;
+    }
+
+    .template-bar {
+      background: #1e293b;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid #334155;
+    }
+
+    .template-title { font-size: 0.72rem; font-family: var(--font-mono); color: #f59e0b; font-weight: 600; }
+
+    .btn-copy {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #334155;
+      color: #ffffff;
+      padding: 0.4rem 0.75rem;
+      border-radius: 5px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-copy:hover { background: #475569; }
+
+    .template-pre {
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      gap: 0.5rem;
+    }
+
+    .btn-nav-page {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav-page:hover:not(:disabled) { background: var(--border-subtle); }
+    .btn-nav-page.btn-primary { background: var(--accent-red); border-color: var(--accent-red); color: #ffffff; }
+    .btn-nav-page:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 580px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: 0 1rem;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-search-header {
+      display: flex;
+      align-items: center;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 0.75rem;
+    }
+
+    .modal-search-header input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .modal-search-results { max-height: 360px; overflow-y: auto; padding: 0.5rem; }
+
+    .search-hit {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s;
+    }
+
+    .search-hit:hover { background: var(--bg-subtle); border-color: var(--border-color); }
+
+    .search-hit-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .search-hit-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .install-modal-body { padding: 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .install-platform-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .install-platform-card h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main); }
+    .install-platform-card ol { padding-left: 1.25rem; font-size: 0.84rem; color: var(--text-muted); line-height: 1.7; }
+    .install-platform-card strong { color: var(--text-main); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 60px;
+        bottom: 0;
+        z-index: 40;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+      .main-content { padding: 1rem; }
+      .book-sheet { padding: 1.35rem 1.15rem; }
+      .hide-mobile { display: none; }
+    }
+
+    @media print {
+      .top-header, .sidebar, .pagination-bar, .header-actions, .progress-track, .btn-copy { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .app-container, .main-content { display: block !important; padding: 0 !important; }
+      .book-sheet { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+      .chapter-section { display: block !important; page-break-after: always; padding-top: 1.5rem; }
+      .template-box { background: #f1f5f9 !important; color: #000000 !important; border: 1px solid #94a3b8 !important; }
+      .template-pre { color: #000000 !important; }
+    }
+  </style>
+</head>
+<body class="theme-light">
+
+  <header class="top-header">
+    <div class="brand-wrap">
+      <button id="menuToggleBtn" class="btn-action" style="display: none;" title="Toggle Table of Contents" aria-label="Toggle Table of Contents">
+        &#9776;
+      </button>
+      <div class="badge-icon">DO</div>
+      <div class="brand-text">
+        <h1>Duty Officer Handbook</h1>
+        <span>Standard Operating Procedures</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-action btn-install-highlight" id="installAppBtn" onclick="handleInstallClick()" title="Install on Phone">
+        <span>&#128242; Install</span>
+      </button>
+      <button class="btn-action" onclick="openSearchModal()" title="Search handbook (Ctrl+K)">
+        <span>&#128269; <span class="hide-mobile">Search</span></span>
+      </button>
+      <button class="btn-action" onclick="cycleTheme()" id="themeBtn" title="Change color theme">
+        <span>&#127912; <span class="hide-mobile">Light</span></span>
+      </button>
+      <button class="btn-action hide-mobile" onclick="window.print()" title="Print full handbook">
+        <span>&#128424; Print</span>
+      </button>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Chapters &amp; Sections</h2>
+        <span style="font-size: 0.72rem; font-weight: 700; color: var(--accent-red);">OPERATIONAL</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Handbook Navigation">
+        <button class="nav-btn active" onclick="showChapter('cover')">
+          <div><span class="nav-btn-num">&#9733;</span>Cover &amp; Overview</div>
+        </button>
+        <button class="nav-btn" onclick="showChapter('ch1')">
+          <div><span class="nav-btn-num">1</span>Availability &amp; Swaps</div>
+        </button>
+        <button class="nav-btn" onclick="showChapter('ch2')">
+          <div><span class="nav-btn-num">2</span>Incident Response</div>
+        </button>
+        <button class="nav-btn" onclick="showChapter('ch3')">
+          <div><span class="nav-btn-num">3</span>TFB &amp; Strike Teams</div>
+        </button>
+        <button class="nav-btn" onclick="showChapter('ch4')">
+          <div><span class="nav-btn-num">4</span>Air Base &amp; Appliances</div>
+        </button>
+        <button class="nav-btn" onclick="showChapter('ch5')">
+          <div><span class="nav-btn-num">5</span>Equipment &amp; Logistics</div>
+        </button>
+        <button class="nav-btn" onclick="showChapter('ch6')">
+          <div><span class="nav-btn-num">6</span>Admin &amp; Enquiries</div>
+        </button>
+      </nav>
+
+      <div class="sidebar-quick-reference">
+        <div class="quick-ref-card">
+          <strong>Mandatory Benchmark</strong>
+          Incident page response: <strong>&le; 6 minutes</strong> with Adelaide Fire.<br>
+          Strict rotation: <strong>Once every 7 weeks</strong>.
+        </div>
+        <div class="offline-pill" id="offlineStatusBadge">&#9679; Offline Cache Ready</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <article class="book-sheet">
+
+        <!-- COVER & OVERVIEW -->
+        <section id="sec-cover" class="chapter-section active">
+          <span class="section-eyebrow">Brigade Leadership Directive</span>
+          <h2 class="chapter-title">Duty Officer Handbook</h2>
+          <p class="lead-text">
+            Standard operating procedures, governance guidelines, dispatch protocols, and operational workflows for incoming Duty Officers.
+          </p>
+
+          <div class="card-grid">
+            <div class="stat-card">
+              <span class="label">Roster Frequency</span>
+              <span class="value">1 in 7</span>
+              <span class="desc">Strict 7-week officer cycle. Constant shift ownership.</span>
+            </div>
+            <div class="stat-card" style="border-left: 4px solid var(--accent-red);">
+              <span class="label">Page Acknowledgment</span>
+              <span class="value" style="color: var(--accent-red);">&le; 6 min</span>
+              <span class="desc">With Adelaide Fire quoting the active incident number.</span>
+            </div>
+            <div class="stat-card">
+              <span class="label">FDS Appliance Notice</span>
+              <span class="value">48 hrs</span>
+              <span class="desc">Mandatory notice to MDO for appliance movement inside season.</span>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-title">&#128214; Purpose of this Document</div>
+            <div class="callout-content">
+              This digital handbook serves as the single source of truth for the Duty Officer of the week. It outlines pre-dispatch responsibilities, Total Fire Ban day routines, airbase manning limits, equipment cylinder replenishment, and administrative handoffs.
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem;">Summary of Key Channels</h3>
+            <ul style="padding-left: 1.25rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.8;">
+              <li><strong>Officers Chat:</strong> Shift swap requests and confirmed handovers, burn-off and prescribed burn notifications.</li>
+              <li><strong>Deployment Channel:</strong> Incoming strike team activations, crew callouts, and muster logistics.</li>
+              <li><strong>Mawson BA Changeover Channel:</strong> Breathing Apparatus cylinder refilling and compressor servicing requests.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 1 -->
+        <section id="sec-ch1" class="chapter-section">
+          <span class="section-eyebrow">Section 1 &bull; Standard Operating Procedure</span>
+          <h2 class="chapter-title">Duty Officer Availability, Swaps &amp; Shift Commitment</h2>
+
+          <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 0.5rem;">Commitment &amp; Shift Ownership</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Ensure the rostered Duty Officer remains on duty for the day. Shifts operate on a strict rotation (<strong>once every 7 weeks</strong>).
+          </p>
+
+          <div class="callout callout-warning">
+            <div class="callout-title">&#9888;&#65039; Total Fire Ban (TFB) Shift Ownership Rule</div>
+            <div class="callout-content">
+              <p style="margin-bottom: 0.5rem;">
+                <strong>Condition A (Sufficient Crew Available):</strong> If you are rostered on duty for any particular TFB and there are sufficient Officers available to crew the appliances, <em>you must fulfill your shift</em> as there is no need for a swap out.
+              </p>
+              <p>
+                <strong>Condition B (Crew Shortage):</strong> IF however you are one that can be available to man the trucks, <em>swap out the night before</em> with an officer who cannot attend.
+              </p>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.05rem; font-weight: 800; margin-top: 1.5rem; margin-bottom: 0.5rem;">Shift Handover / Swapping Shifts</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">
+            If circumstances arise where you cannot cover your shift and a swap is required, follow this protocol:
+          </p>
+
+          <div class="workflow-steps">
+            <div class="step-item">
+              <div class="step-badge">1</div>
+              <div class="step-text">
+                <h4>Post in Officers Chat</h4>
+                <p>Post a message in the Officers Chat stating the exact duration of your unavailability and request coverage.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">2</div>
+              <div class="step-text">
+                <h4>Receive Coverage Confirmation</h4>
+                <p>Wait until another officer explicitly confirms they will cover the shift timeframe.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge highlight">3</div>
+              <div class="step-text">
+                <h4 style="color: var(--accent-red);">Divert the Duty Phone</h4>
+                <p>Once confirmed, immediately ensure the brigade Duty Phone is diverted to that individual.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-box">
+            <div class="template-bar">
+              <span class="template-title">OFFICERS CHAT TEMPLATE: SHIFT SWAP</span>
+              <button class="btn-copy" onclick="copySnippet('tmpl-swap')">Copy Template</button>
+            </div>
+            <pre class="template-pre" id="tmpl-swap">&#128680; DUTY OFFICER SWAP REQUEST
+• Rostered Officer: [Your Name]
+• Unavailability Window: [Start Date/Time] to [End Date/Time]
+• Reason: [Brief note]
+• Request: Can an Officer please cover this period?
+*Please confirm here so the Duty Phone can be diverted.*</pre>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="sec-ch2" class="chapter-section">
+          <span class="section-eyebrow">Section 2 &bull; Standard Operating Procedure</span>
+          <h2 class="chapter-title">General Incident Response</h2>
+
+          <div class="callout callout-alert">
+            <div class="callout-title">&#9201; Incident Acknowledgement Benchmark</div>
+            <div class="callout-content" style="font-size: 0.95rem; font-weight: 600;">
+              Acknowledge the page with Adelaide Fire stating the incident number strictly within 6 minutes.
+            </div>
+          </div>
+
+          <div class="card-grid" style="margin-top: 1.5rem;">
+            <div class="stat-card">
+              <span class="label">Dispatch Step 1</span>
+              <h4 style="margin: 0.5rem 0; font-size: 1rem;">Crew Availability &amp; Dispatch Monitoring</h4>
+              <p class="desc">
+                Immediately check member availability on BART. If availability is falling short, <strong>default sooner rather than later</strong> to avoid turnout delays.
+              </p>
+              <div style="margin-top: 0.75rem; font-size: 0.78rem; font-weight: 700; color: var(--accent-red);">
+                If BART is not updated: Trigger "Extra Crew" from the alpha box.
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <span class="label">Dispatch Step 2</span>
+              <h4 style="margin: 0.5rem 0; font-size: 1rem;">Crew Support &amp; Welfare</h4>
+              <p class="desc">
+                Check the experience profile of attending members. If an inexperienced crew responds at the station, contact them by phone to discuss any concerns, ensure they feel comfortable attending, and provide guidance as needed.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="sec-ch3" class="chapter-section">
+          <span class="section-eyebrow">Section 3 &bull; Standard Operating Procedure</span>
+          <h2 class="chapter-title">Total Fire Ban (TFB) &amp; Strike Team Operations</h2>
+
+          <div class="callout callout-warning">
+            <div class="callout-title">&#128293; Total Fire Ban (TFB) Procedures</div>
+            <div class="callout-content">
+              <ul style="padding-left: 1.1rem; line-height: 1.6;">
+                <li>Operate an automated polling/availability system requesting member availability for the next 24-hour period (<strong>Day, Night or Both</strong>).</li>
+                <li>The regional BART broadcast message will reflect brigade availability to Group and Region.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.1rem; font-weight: 800; margin: 1.5rem 0 0.5rem 0;">Strike Teams &amp; Deployment Requests</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            When an activation page is received via email or BART:
+          </p>
+
+          <div class="workflow-steps">
+            <div class="step-item">
+              <div class="step-badge">1</div>
+              <div class="step-text">
+                <h4>Initial Notification</h4>
+                <p>Pagers will direct Captains to read incoming email dispatch details.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">2</div>
+              <div class="step-text">
+                <h4>Review &amp; Channel Notice</h4>
+                <p>Read the email and post all operational details directly into the <strong>Deployment Channel</strong>.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">3</div>
+              <div class="step-text">
+                <h4>Alert Crew</h4>
+                <p>Send an alert/pager message instructing personnel to monitor the Deployment Channel.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">4</div>
+              <div class="step-text">
+                <h4>Crew Selection</h4>
+                <p>Review personnel responses, build an appropriately skilled and balanced crew, and advise the Group Duty Officer (Group DO).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge">5</div>
+              <div class="step-text">
+                <h4>Coordination</h4>
+                <p>Set up a dedicated crew chat and liaise directly with deployment personnel regarding muster times, logistics, and arrangements.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-badge highlight">6</div>
+              <div class="step-text">
+                <h4 style="color: var(--accent-red);">Crew Return &amp; Replenishment</h4>
+                <p>Liaise with crew leader and monitor appliance return through Google Maps. Organise a changeover crew for replenishment of the appliance.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-box">
+            <div class="template-bar">
+              <span class="template-title">DEPLOYMENT CHANNEL TEMPLATE</span>
+              <button class="btn-copy" onclick="copySnippet('tmpl-deploy')">Copy Template</button>
+            </div>
+            <pre class="template-pre" id="tmpl-deploy">&#128658; STRIKE TEAM DEPLOYMENT ACTIVATION
+• Tasking / Location: [Location / Inc #]
+• Appliance: [Appliance Type/Callsign]
+• Muster Time: [Time at Station]
+• Departure / Staging: [Time &amp; Destination]
+• Expected Duration: [e.g. 12-hour shift]
+Please reply below with availability. Duty Officer will confirm crew list and notify Group DO.</pre>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="sec-ch4" class="chapter-section">
+          <span class="section-eyebrow">Section 4 &bull; Standard Operating Procedure</span>
+          <h2 class="chapter-title">Air Base Operations &amp; Appliance Movements</h2>
+
+          <div class="callout callout-info">
+            <div class="callout-title">&#9992;&#65039; Air Base Attendance Limits</div>
+            <div class="callout-content">
+              When Air Base support is requested:
+              <ul style="padding-left: 1.25rem; margin-top: 0.35rem; line-height: 1.6;">
+                <li>Dispatch a <strong>minimum of 1 personnel (with Work Around Aircraft certification)</strong> up to a <strong>strict maximum of 3 personnel</strong>.</li>
+                <li>McLaren Flat members to be additional airbase members.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.1rem; font-weight: 800; margin-top: 1.5rem; margin-bottom: 0.5rem;">Truck Movements &amp; MDO Notice</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+            Advance notification to the MDO is required prior to taking an appliance away from operational station readiness:
+          </p>
+
+          <div class="card-grid">
+            <div class="stat-card" style="border-top: 4px solid var(--accent-red);">
+              <span class="label">Fire Danger Season</span>
+              <span class="value" style="color: var(--accent-red);">48 Hours</span>
+              <span class="desc">Inside the Fire Danger Season (FDS): Provide 48 hours' notice to the MDO.</span>
+            </div>
+            <div class="stat-card" style="border-top: 4px solid var(--accent-blue);">
+              <span class="label">Non-Fire Danger Season</span>
+              <span class="value">24 Hours</span>
+              <span class="desc">Outside the Fire Danger Season (FDS): Provide 24 hours' notice to the MDO.</span>
+            </div>
+          </div>
+
+          <div class="callout callout-success">
+            <div class="callout-title">&#10052;&#65039; Winter Training Course Exemption</div>
+            <div class="callout-content">
+              AirOps vehicle for training courses during winter only: <strong>No requirement to take appliance offline.</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="sec-ch5" class="chapter-section">
+          <span class="section-eyebrow">Section 5 &bull; Standard Operating Procedure</span>
+          <h2 class="chapter-title">Equipment &amp; Logistics</h2>
+
+          <div class="callout callout-warning">
+            <div class="callout-title">&#129695; Breathing Apparatus (BA) Cylinder Changeover</div>
+            <div class="callout-content">
+              The person in charge of any event, incident, or training drill requiring cylinder refills must submit a request in the <strong>Mawson BA Changeover Channel</strong>.
+            </div>
+          </div>
+
+          <div class="template-box">
+            <div class="template-bar">
+              <span class="template-title">MAWSON BA CHANGEOVER CHANNEL TEMPLATE</span>
+              <button class="btn-copy" onclick="copySnippet('tmpl-ba')">Copy Template</button>
+            </div>
+            <pre class="template-pre" id="tmpl-ba">&#129695; BA CYLINDER REFILL REQUEST
+• Person in Charge / OIC: [Name]
+• Event / Activity: [Incident # / Training Drill]
+• Cylinders Requiring Refill: [Quantity &amp; Type]
+• Spares Swapped: [Yes / No]
+• Location of Empty Bottles: [Station Cache / Rack]</pre>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="sec-ch6" class="chapter-section">
+          <span class="section-eyebrow">Section 6 &bull; Standard Operating Procedure</span>
+          <h2 class="chapter-title">Administrative, Membership &amp; Operational Enquiries</h2>
+
+          <div class="card-grid">
+            <div class="stat-card">
+              <span class="label">Situational Awareness</span>
+              <h4 style="margin: 0.5rem 0; font-size: 1rem;">Prescribed Burn &amp; Burn-Off Notifications</h4>
+              <p class="desc">
+                Post all burn-off notification details directly into the <strong>Officers Chat</strong>. This ensures full situational awareness across the leadership team in case an alert call is received while the Duty Officer is unavailable to take it.
+              </p>
+            </div>
+
+            <div class="stat-card">
+              <span class="label">Recruitment</span>
+              <h4 style="margin: 0.5rem 0; font-size: 1rem;">New Membership Inquiries</h4>
+              <p class="desc">
+                Forward all incoming recruitment and membership inquiries directly to <strong>Grasshopper</strong>.
+              </p>
+            </div>
+
+            <div class="stat-card">
+              <span class="label">Reporting &amp; Governance</span>
+              <h4 style="margin: 0.5rem 0; font-size: 1rem;">SACAD &amp; Operational Issues</h4>
+              <p class="desc">
+                Any SACAD discrepancies, operational forms, or reporting queries directed to the Group must be completed and submitted by the <strong>Duty Officer of the week</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="template-box">
+            <div class="template-bar">
+              <span class="template-title">OFFICERS CHAT TEMPLATE: BURN-OFF NOTIFICATION</span>
+              <button class="btn-copy" onclick="copySnippet('tmpl-burn')">Copy Template</button>
+            </div>
+            <pre class="template-pre" id="tmpl-burn">&#128293; NOTIFIED PRESCRIBED BURN / BURN-OFF
+• Property / Location: [Address &amp; Map Grid]
+• Contact Person: [Name &amp; Phone]
+• Fuel / Burn Type: [e.g. Stubble / Heap / Paddock]
+• Time Window: [Start Time] to [Expected Completion]
+*Posted for leadership situational awareness in case of 000 call.*</pre>
+          </div>
+        </section>
+
+        <!-- PAGINATION CONTROLS -->
+        <div class="pagination-bar">
+          <button class="btn-nav-page" id="btnPrevPage" onclick="changeChapter(-1)">
+            &larr; Previous
+          </button>
+          <span id="pageCounter" style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-muted);">
+            Section 1 of 7
+          </span>
+          <button class="btn-nav-page btn-primary" id="btnNextPage" onclick="changeChapter(1)">
+            Next &rarr;
+          </button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal-overlay" id="searchModal" onclick="handleModalBackdropClick(event, 'searchModal')">
+    <div class="modal-window">
+      <div class="modal-search-header">
+        <span>&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search keywords (e.g., 6 minutes, TFB, Air Base, Grasshopper)..." oninput="executeSearch()">
+        <button onclick="closeSearchModal()" style="font-size: 1.25rem; color: var(--text-muted); padding: 0.25rem 0.5rem;">&times;</button>
+      </div>
+      <div class="modal-search-results" id="searchResults">
+        <div style="padding: 1.5rem; text-align: center; font-size: 0.82rem; color: var(--text-muted);">
+          Type any procedure, time limit, or channel name to locate sections.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL ON PHONE MODAL (ANDROID & IOS) -->
+  <div class="modal-overlay" id="installModal" onclick="handleModalBackdropClick(event, 'installModal')">
+    <div class="modal-window">
+      <div class="modal-search-header" style="justify-content: space-between;">
+        <strong style="font-size: 0.95rem;">Install Duty Officer Handbook on Your Phone</strong>
+        <button onclick="closeInstallModal()" style="font-size: 1.25rem; color: var(--text-muted); padding: 0.25rem 0.5rem;">&times;</button>
+      </div>
+      <div class="install-modal-body">
+        <div class="callout callout-success" style="margin: 0;">
+          <div class="callout-title">Works 100% Offline After Install</div>
+          <div class="callout-content">
+            Once added to your phone's Home Screen, the handbook opens full-screen like a native app and works with zero mobile reception.
+          </div>
+        </div>
+
+        <div class="install-platform-card">
+          <h4>iPhone &amp; iPad (Safari)</h4>
+          <ol>
+            <li>Open this handbook link in <strong>Safari</strong> (not inside Facebook/WhatsApp in-app browser).</li>
+            <li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Confirm the name (<strong>Duty Officer</strong>) and tap <strong>Add</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="install-platform-card">
+          <h4>Android Phones (Chrome)</h4>
+          <ol>
+            <li>Open this handbook link in <strong>Google Chrome</strong>.</li>
+            <li>Tap the <strong>Install</strong> button in the top bar (if shown), or tap the <strong>&#8942; menu</strong> in the top-right corner.</li>
+            <li>Select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+            <li>Tap <strong>Install</strong> to place the icon on your home screen.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <span>&#10003;</span>
+    <span id="toastMsg">Template copied to clipboard</span>
+  </div>
+
+  <script>
+    const CHAPTER_IDS = ['cover', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'];
+    let currentIdx = 0;
+    let deferredInstallPrompt = null;
+
+    const SEARCH_DB = [
+      { id: 'ch1', title: 'Shift Rotation & Ownership', text: '7 weeks cycle strict rotation Duty Officer remains on duty.' },
+      { id: 'ch1', title: 'TFB Swap Rules', text: 'Sufficient officers fulfill shift. Available to man trucks swap out night before.' },
+      { id: 'ch1', title: 'Shift Handover & Phone Divert', text: 'Officers Chat request duration confirm divert duty phone.' },
+      { id: 'ch2', title: '6-Minute Page Acknowledgment', text: 'Acknowledge page with Adelaide Fire incident number strictly within 6 minutes.' },
+      { id: 'ch2', title: 'BART Crew Availability & Alpha Box', text: 'Check BART immediately default sooner trigger Extra Crew from alpha box.' },
+      { id: 'ch2', title: 'Crew Welfare & Guidance', text: 'Check experience profile phone station inexperienced crew discuss guidance.' },
+      { id: 'ch3', title: 'Total Fire Ban 24-Hour Polling', text: 'Automated availability polling Day Night Both regional BART broadcast.' },
+      { id: 'ch3', title: 'Strike Team Activation Workflow', text: 'Captains email Deployment Channel alert crew advise Group DO dedicated chat.' },
+      { id: 'ch3', title: 'Google Maps Return & Replenishment', text: 'Monitor appliance return through Google maps organise changeover crew.' },
+      { id: 'ch4', title: 'Air Base Attendance Limits', text: 'Min 1 Work Around Aircraft max 3 personnel McLaren Flat additional.' },
+      { id: 'ch4', title: 'Truck Movements Notice to MDO', text: 'Inside FDS 48 hours notice. Outside FDS 24 hours notice to MDO.' },
+      { id: 'ch4', title: 'Winter AirOps Vehicle Exemption', text: 'Winter training courses no requirement to take appliance offline.' },
+      { id: 'ch5', title: 'Mawson BA Cylinder Changeover', text: 'Refill request submitted in Mawson BA Changeover Channel.' },
+      { id: 'ch6', title: 'Prescribed Burns in Officers Chat', text: 'Post burn-off details in Officers Chat for situational awareness.' },
+      { id: 'ch6', title: 'New Membership & Grasshopper', text: 'Forward recruitment and membership inquiries directly to Grasshopper.' },
+      { id: 'ch6', title: 'SACAD Discrepancies & Reporting', text: 'SACAD issues and reporting completed by Duty Officer of the week.' }
+    ];
+
+    function showChapter(chapterId) {
+      const idx = CHAPTER_IDS.indexOf(chapterId);
+      if (idx === -1) return;
+      currentIdx = idx;
+
+      CHAPTER_IDS.forEach(id => {
+        const sec = document.getElementById('sec-' + id);
+        if (sec) sec.classList.toggle('active', id === chapterId);
+      });
+
+      const navButtons = document.querySelectorAll('#sidebarNav .nav-btn');
+      navButtons.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+
+      updateControls();
+      try { localStorage.setItem('do_handbook_chapter', chapterId); } catch (_) {}
+
+      const mainContent = document.getElementById('mainContent');
+      if (mainContent) mainContent.scrollTop = 0;
+      closeMobileSidebar();
+    }
+
+    function changeChapter(delta) {
+      const newIdx = currentIdx + delta;
+      if (newIdx >= 0 && newIdx < CHAPTER_IDS.length) {
+        showChapter(CHAPTER_IDS[newIdx]);
+      }
+    }
+
+    function updateControls() {
+      const progressPercent = ((currentIdx + 1) / CHAPTER_IDS.length) * 100;
+      document.getElementById('progressBar').style.width = progressPercent + '%';
+      document.getElementById('btnPrevPage').disabled = (currentIdx === 0);
+      document.getElementById('btnNextPage').disabled = (currentIdx === CHAPTER_IDS.length - 1);
+      document.getElementById('pageCounter').textContent = `Section ${currentIdx + 1} of ${CHAPTER_IDS.length}`;
+    }
+
+    const THEMES = ['theme-light', 'theme-sepia', 'theme-dark'];
+    const THEME_NAMES = ['Light', 'Sepia', 'Dark'];
+    const THEME_COLORS = ['#0f172a', '#2d2218', '#030712'];
+    let themeIdx = 0;
+
+    function applyTheme(index) {
+      THEMES.forEach(t => document.body.classList.remove(t));
+      themeIdx = index % THEMES.length;
+      document.body.classList.add(THEMES[themeIdx]);
+      document.getElementById('themeBtn').innerHTML = `<span>&#127912; <span class="hide-mobile">${THEME_NAMES[themeIdx]}</span></span>`;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[themeIdx]);
+      try { localStorage.setItem('do_handbook_theme', String(themeIdx)); } catch (_) {}
+    }
+
+    function cycleTheme() { applyTheme((themeIdx + 1) % THEMES.length); }
+
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.add('open');
+      setTimeout(() => document.getElementById('searchInput').focus(), 60);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.remove('open');
+      document.getElementById('searchInput').value = '';
+    }
+
+    function openInstallModal() {
+      document.getElementById('installModal').classList.add('open');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.remove('open');
+    }
+
+    function handleModalBackdropClick(e, id) {
+      if (e.target.id === id) {
+        if (id === 'searchModal') closeSearchModal();
+        if (id === 'installModal') closeInstallModal();
+      }
+    }
+
+    function executeSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const resultsContainer = document.getElementById('searchResults');
+      if (!query) {
+        resultsContainer.innerHTML = '<div style="padding: 1.5rem; text-align: center; font-size: 0.82rem; color: var(--text-muted);">Type any procedure, time limit, or channel name to locate sections.</div>';
+        return;
+      }
+      const matches = SEARCH_DB.filter(item =>
+        item.title.toLowerCase().includes(query) || item.text.toLowerCase().includes(query)
+      );
+      if (matches.length === 0) {
+        resultsContainer.innerHTML = `<div style="padding: 1.5rem; text-align: center; font-size: 0.82rem; color: var(--text-muted);">No entries found matching "${query}".</div>`;
+        return;
+      }
+      resultsContainer.innerHTML = matches.map(m => `
+        <div class="search-hit" onclick="showChapter('${m.id}'); closeSearchModal();">
+          <div class="search-hit-title">
+            <span>${m.title}</span>
+            <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase;">Jump &rarr;</span>
+          </div>
+          <div class="search-hit-desc">${m.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function copySnippet(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText || el.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Template copied to clipboard'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Template copied to clipboard');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // PWA Install Handling (Android Chrome native prompt + iOS/manual guide)
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const result = await deferredInstallPrompt.userChoice;
+        if (result.outcome === 'accepted') {
+          showToast('Duty Officer Handbook installed!');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        openInstallModal();
+      }
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.style.display = 'none';
+      showToast('App installed on Home Screen');
+    });
+
+    // Register Offline Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => {
+            const badge = document.getElementById('offlineStatusBadge');
+            if (badge) badge.textContent = '● Offline Ready (Cached)';
+          })
+          .catch(() => {
+            const badge = document.getElementById('offlineStatusBadge');
+            if (badge) badge.textContent = '● Host over HTTPS for Offline Cache';
+          });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeSearchModal();
+        closeInstallModal();
+        return;
+      }
+      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        if (e.key === 'ArrowRight') changeChapter(1);
+        if (e.key === 'ArrowLeft') changeChapter(-1);
+      }
+    });
+
+    const menuBtn = document.getElementById('menuToggleBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    function checkViewport() {
+      if (window.innerWidth <= 900) {
+        menuBtn.style.display = 'inline-flex';
+      } else {
+        menuBtn.style.display = 'none';
+        sidebar.classList.remove('open');
+      }
+    }
+
+    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    function closeMobileSidebar() {
+      if (window.innerWidth <= 900) sidebar.classList.remove('open');
+    }
+
+    window.addEventListener('resize', checkViewport);
+    window.addEventListener('DOMContentLoaded', () => {
+      checkViewport();
+      try {
+        const savedTheme = parseInt(localStorage.getItem('do_handbook_theme') || '0', 10);
+        if (!isNaN(savedTheme)) applyTheme(savedTheme);
+      } catch (_) {}
+
+      const hashChapter = window.location.hash.replace('#', '');
+      if (CHAPTER_IDS.includes(hashChapter)) {
+        showChapter(hashChapter);
+      } else {
+        try {
+          const savedChapter = localStorage.getItem('do_handbook_chapter');
+          if (savedChapter && CHAPTER_IDS.includes(savedChapter)) {
+            showChapter(savedChapter);
+            return;
+          }
+        } catch (_) {}
+        updateControls();
+      }
+    });
+  </script>
+</body>
+</html>

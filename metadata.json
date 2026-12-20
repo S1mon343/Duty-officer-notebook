@@ -1,0 +1,6 @@
+{
+  "name": "Duty Officer",
+  "description": "Offline brigade Duty Officer handbook with Standard Operating Procedures, interactive step-by-step checklists, 6-minute acknowledgment timer, and copy/share message templates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
